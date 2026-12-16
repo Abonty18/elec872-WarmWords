@@ -76,3 +76,10 @@ def device():
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
+
+
+def save_test_probs(name, seed, probs):
+    """Store test-set class probabilities of one extra-seed run: results/seeds/<name>_s<seed>.npz"""
+    d = RESULTS / "seeds"
+    d.mkdir(parents=True, exist_ok=True)
+    np.savez(d / f"{name}_s{seed}.npz", **{m: probs[m] for m in MECHS})

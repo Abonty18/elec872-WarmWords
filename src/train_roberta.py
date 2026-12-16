@@ -13,7 +13,7 @@ import torch
 import torch.nn as nn
 from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
-from common import PROC, MODELS, MECHS, set_seed, device, metrics, save_results
+from common import PROC, MODELS, MECHS, SEED, set_seed, device, metrics, save_results, save_test_probs
 from models import MultiHeadTransformer, encode
 from train_bilstm import class_weights
 
@@ -39,9 +39,13 @@ if __name__ == "__main__":
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--max_len", type=int, default=256)
     ap.add_argument("--reply_only", action="store_true")
+    ap.add_argument("--seed", type=int, default=SEED,
+                    help="extra seeds keep the best checkpoint in memory and only save test "
+                         "probabilities to results/seeds/ (no 500 MB model files)")
     args = ap.parse_args()
 
-    set_seed()
+    set_seed(args.seed)
+    extra_seed = args.seed != SEED
     dev = device()
     print("device:", dev)
     tr, va = pd.read_csv(PROC / "train.csv"), pd.read_csv(PROC / "val.csv")
@@ -55,7 +59,9 @@ if __name__ == "__main__":
     best, best_res = -1, None
     name = "roberta_reply" if args.reply_only else "roberta"
     out = MODELS / name
-    out.mkdir(parents=True, exist_ok=True)
+    if not extra_seed:
+        out.mkdir(parents=True, exist_ok=True)
+    best_state = None
     for ep in range(1, args.epochs + 1):
         model.train()
         perm = np.random.permutation(len(tr))
@@ -76,7 +82,26 @@ if __name__ == "__main__":
         print(f"epoch {ep} loss={tot / len(tr):.3f} val meanMacroF1={score:.3f}", flush=True)
         if score > best:
             best, best_res = score, res
-            torch.save({k: v.cpu() for k, v in model.state_dict().items()}, out / "model.pt")
+            state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            if extra_seed:
+                best_state = state
+            else:
+                torch.save(state, out / "model.pt")
+
+    if extra_seed:
+        model.load_state_dict(best_state)
+        model.eval()
+        te = pd.read_csv(PROC / "test.csv")
+        probs = {m: [] for m in MECHS}
+        with torch.no_grad():
+            for i in range(0, len(te), 32):
+                b = te.iloc[i:i + 32]
+                logits = model(**encode(tok, b.seeker_post, b.response_post, args.max_len, args.reply_only).to(dev))
+                for m in MECHS:
+                    probs[m].append(torch.softmax(logits[m].float(), -1).cpu().numpy())
+        save_test_probs(name, args.seed, {m: np.concatenate(v) for m, v in probs.items()})
+        save_results(f"{name}_s{args.seed}", "val", best_res)
+        raise SystemExit
 
     tok.save_pretrained(out / "tokenizer")
     (out / "config.json").write_text(json.dumps({"base": args.base, "max_len": args.max_len, "reply_only": args.reply_only}))

@@ -6,7 +6,9 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
-from common import PROC, MODELS, MECHS, set_seed, metrics, save_results
+import argparse
+
+from common import PROC, MODELS, MECHS, SEED, set_seed, metrics, save_results, save_test_probs
 from models import BiLSTMAttn, Vocab
 
 ARCH = dict(emb=200, hidden=128, dropout=0.4)
@@ -32,7 +34,11 @@ def evaluate(model, vocab, df):
 
 
 if __name__ == "__main__":
-    set_seed()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=SEED,
+                    help="extra seeds only save test probabilities to results/seeds/ (no model files)")
+    args = ap.parse_args()
+    set_seed(args.seed)
     tr, va = pd.read_csv(PROC / "train.csv"), pd.read_csv(PROC / "val.csv")
     vocab = Vocab.build(tr.response_post)
     print(f"vocab size {len(vocab.itos)}")
@@ -66,6 +72,20 @@ if __name__ == "__main__":
                 print("early stop")
                 break
 
+    if args.seed != SEED:
+        model.load_state_dict(best_state)
+        model.eval()
+        te = pd.read_csv(PROC / "test.csv")
+        with torch.no_grad():
+            probs = {m: [] for m in MECHS}
+            for i in range(0, len(te), 128):
+                ids, mask = vocab.batch(te.response_post.iloc[i:i + 128].tolist())
+                logits, _ = model(ids, mask)
+                for m in MECHS:
+                    probs[m].append(torch.softmax(logits[m], -1).numpy())
+        save_test_probs("bilstm_attn", args.seed, {m: np.concatenate(v) for m, v in probs.items()})
+        save_results(f"bilstm_attn_s{args.seed}", "val", best_res)
+        raise SystemExit
     out = MODELS / "bilstm_attn"
     out.mkdir(parents=True, exist_ok=True)
     torch.save(best_state, out / "model.pt")

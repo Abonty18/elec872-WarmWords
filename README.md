@@ -64,6 +64,9 @@ cd src
 ../.venv/bin/python rationale_agreement.py    # -> results/rationale_agreement.md (~10 min)
 ../.venv/bin/python explanation_reliance.py   # -> results/explanation_reliance.md (~20 min)
 ../.venv/bin/python make_figures.py      # -> results/figures/*.png
+./run_seeds.sh                           # extra seeds 1-4 (~2.5 h on Apple Silicon); test probs only
+../.venv/bin/python seed_summary.py      # -> results/seed_summary.md (mean ± SD, bootstrap CIs)
+../.venv/bin/python gaming_test.py       # -> results/gaming_test.md + figures/gaming_test.png
 cd .. && .venv/bin/streamlit run app.py  # prototype
 ```
 
@@ -193,6 +196,8 @@ src/models.py         model classes + common predictor interface (predict / expl
 src/train_*.py        one script per method
 src/evaluate.py       test-set comparison
 src/rationale_agreement.py   highlight vs human-rationale agreement (plausibility)
+src/seed_summary.py   seed variance + paired bootstrap CIs
+src/gaming_test.py    formulaic-phrase stress test (can the feedback be gamed?)
 src/explanation_reliance.py  top-k vs random word removal (model reliance)
 data/rating_rubric.md fixed rubric for blind human rating
 app.py                prototype entry point (navigation)
