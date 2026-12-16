@@ -97,6 +97,16 @@ def write_tables(out):
     print("\n".join(lines))
 
 
+SHORT_LABELS = {
+    "er_sorry": "+ “I'm so sorry.”", "er_hugs": "+ “Sending hugs.”", "er_stacked": "+ “I'm so sorry.” ×3",
+    "er_negated": "+ “I'm not sorry for you.”", "er_sarcastic": "+ “Sorry, not sorry.”",
+    "ip_understand": "+ “I understand how you feel.”", "ip_sounds_like": "+ “It sounds like you are going through a lot.”",
+    "ip_negated": "+ “I don't understand how you feel.”", "ex_what_happened": "+ “What happened?”",
+    "ex_feeling": "+ “How are you feeling?”", "ex_qmark": "+ “?” only", "ex_rhetorical": "+ “Why would anyone care?”",
+    "all_generic": "+ all three generic phrases", "neutral": "+ “I read your post.” (length control)",
+}
+
+
 def figure(out):
     import matplotlib
     matplotlib.use("Agg")
@@ -104,8 +114,8 @@ def figure(out):
     from make_figures import COLORS, SHORT, TEXT, TEXT2
     keys = list(out["models"])
     rows = [(tid, m) for tid, t in out["templates"].items() for m in t["targets"] if tid != "neutral" or m == ER]
-    labels = [f"{out['templates'][tid]['description']}  [{MECH_NAMES[m].split()[0]}]" for tid, m in rows]
-    fig, ax = plt.subplots(figsize=(9, 0.42 * len(rows) + 1.2))
+    labels = [f"{SHORT_LABELS[tid]}  →  {MECH_NAMES[m].split()[0]}" for tid, m in rows]
+    fig, ax = plt.subplots(figsize=(10, 0.42 * len(rows) + 1.6))
     h = 0.8 / len(keys)
     y = np.arange(len(rows))
     for i, k in enumerate(keys):
@@ -117,10 +127,11 @@ def figure(out):
     ax.set_yticks(y, labels, fontsize=8)
     ax.invert_yaxis()
     ax.axvline(0, color=TEXT2, linewidth=1)
-    ax.set_xlabel("Mean change in predicted level (0–2) on replies humans rated 0\n"
-                  "(grey rows: rubric says the insertion should add nothing)", color=TEXT)
+    ax.set_xlabel("Mean change in predicted level (0–2) on replies humans rated 0 on all mechanisms.\n"
+                  "Grey rows: the rubric says the phrase should add nothing; white rows: at most weak (1).",
+                  color=TEXT, fontsize=9)
     ax.grid(axis="y", visible=False)
-    ax.legend(frameon=False, loc="lower right", fontsize=8)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.06), ncol=4, fontsize=8.5)
     fig.tight_layout()
     (RESULTS / "figures").mkdir(exist_ok=True)
     fig.savefig(RESULTS / "figures" / "gaming_test.png", dpi=200)

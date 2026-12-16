@@ -1,0 +1,57 @@
+device: mps
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 15046.21it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+epoch 1 loss=2.863 val meanMacroF1=0.516
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+epoch 2 loss=1.680 val meanMacroF1=0.653
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+epoch 3 loss=1.213 val meanMacroF1=0.679
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+epoch 4 loss=0.928 val meanMacroF1=0.729
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+/Users/26ds20/elec 872 project/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+epoch 5 loss=0.715 val meanMacroF1=0.722
+
+== roberta_s2 [val] ==
+Emotional Reactions    acc=0.804  macroF1=0.784  F1/class=[0.859, 0.693, 0.8]
+Interpretations        acc=0.853  macroF1=0.644  F1/class=[0.884, 0.2, 0.848]
+Explorations           acc=0.925  macroF1=0.761  F1/class=[0.968, 0.545, 0.768]
+MEAN                   macroF1=0.729

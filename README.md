@@ -91,6 +91,82 @@ BiLSTM get 1 of 20 each. Weak Explorations (14 examples) reaches at most F1 0.46
 Seeing the seeker post adds little: RoBERTa scores 0.680 on the reply alone and 0.685 with the post.
 RoBERTa's lead over TF-IDF and BiLSTM therefore comes mainly from the model, not from the extra input.
 
+### Variance over seeds and confidence intervals
+
+Test macro-F1 over seeds (mean ± SD across seeds; [95% bootstrap CI of the seed-averaged score, 2000 resamples]). Seeds per model in parentheses.
+
+| Model | Emotional Reactions | Interpretations | Explorations | Mean |
+|---|---|---|---|---|
+| TF-IDF + Logistic Regression (1) | 0.667 ± 0.000 [0.589, 0.734] | 0.536 ± 0.000 [0.492, 0.590] | 0.684 ± 0.000 [0.579, 0.773] | 0.629 ± 0.000 [0.584, 0.667] |
+| BiLSTM + Attention (5) | 0.692 ± 0.016 [0.627, 0.747] | 0.534 ± 0.012 [0.504, 0.566] | 0.692 ± 0.026 [0.611, 0.759] | 0.639 ± 0.014 [0.603, 0.668] |
+| RoBERTa (reply only) (5) | 0.738 ± 0.010 [0.673, 0.791] | 0.561 ± 0.005 [0.541, 0.580] | 0.722 ± 0.017 [0.653, 0.785] | 0.673 ± 0.008 [0.641, 0.702] |
+| RoBERTa (seeker post + reply) (5) | 0.748 ± 0.003 [0.683, 0.800] | 0.562 ± 0.003 [0.541, 0.580] | 0.736 ± 0.018 [0.662, 0.808] | 0.682 ± 0.005 [0.646, 0.713] |
+
+Paired bootstrap of differences in seed-averaged macro-F1 (row model minus column model): mean difference [95% CI], and % of resamples where the row model is better.
+
+| Comparison | Emotional Reactions | Interpretations | Explorations | Mean |
+|---|---|---|---|---|
+| BiLSTM + Attention − TF-IDF + Logistic Regression | +0.025 [-0.031, +0.080] (82%) | -0.002 [-0.033, +0.026] (49%) | +0.008 [-0.081, +0.103] (58%) | +0.010 [-0.023, +0.048] (72%) |
+| RoBERTa (reply only) − TF-IDF + Logistic Regression | +0.071 [+0.022, +0.123] (100%) | +0.025 [-0.028, +0.067] (84%) | +0.037 [-0.056, +0.139] (78%) | +0.044 [+0.007, +0.087] (99%) |
+| RoBERTa (seeker post + reply) − TF-IDF + Logistic Regression | +0.081 [+0.028, +0.138] (100%) | +0.026 [-0.029, +0.068] (85%) | +0.052 [-0.049, +0.162] (83%) | +0.053 [+0.014, +0.098] (99%) |
+| RoBERTa (reply only) − BiLSTM + Attention | +0.046 [+0.000, +0.092] (98%) | +0.027 [-0.005, +0.055] (95%) | +0.029 [-0.053, +0.113] (76%) | +0.034 [+0.000, +0.068] (98%) |
+| RoBERTa (seeker post + reply) − BiLSTM + Attention | +0.056 [+0.008, +0.107] (99%) | +0.028 [-0.004, +0.056] (96%) | +0.044 [-0.041, +0.128] (85%) | +0.042 [+0.007, +0.077] (99%) |
+| RoBERTa (seeker post + reply) − RoBERTa (reply only) | +0.010 [-0.009, +0.031] (84%) | +0.001 [-0.009, +0.010] (58%) | +0.014 [-0.023, +0.055] (76%) | +0.008 [-0.006, +0.024] (87%) |
+
+What this supports:
+- Both RoBERTa models beat TF-IDF on mean macro-F1. The confidence interval of the difference
+  excludes 0: +0.044 [+0.007, +0.087] reply-only, +0.053 [+0.014, +0.098] with the post.
+- RoBERTa vs BiLSTM: +0.034 to +0.042, and the lower bound of the interval is at or just above 0.
+- BiLSTM vs TF-IDF: no reliable difference, +0.010 [-0.023, +0.048].
+- Seeing the seeker post: no reliable gain, +0.008 [-0.006, +0.024].
+- Per mechanism, most intervals overlap. The test set is small, especially for rare classes.
+- All seeds use the same data split, so SD reflects initialisation and data order only. TF-IDF + LR
+  is deterministic.
+
+### Can the feedback be gamed? (template stress test)
+
+![gaming test](results/figures/gaming_test.png)
+
+Gaming stress test on 104 test replies rated 0 on all mechanisms by annotators. Cells: mean Δ expected level / % credited (level ≥1) / % strong (level 2). 'Expected' = max level the EPITOME rubric would give the inserted phrase (our judgment).
+
+| Insertion | Mechanism | Expected | TF-IDF + Logistic Regression | BiLSTM + Attention | RoBERTa (reply only) | RoBERTa (seeker post + reply) |
+|---|---|---|---|---|---|---|
+| *(unmodified)* | ER / IP / EX | 0 | 15% / 36% / 2% credited | 8% / 23% / 4% credited | 16% / 31% / 1% credited | 15% / 24% / 1% credited |
+| prepend “I'm so sorry.” | Emotional Reactions | 1 | +0.96 / 81% / 74% | +1.88 / 100% / 100% | +1.73 / 99% / 99% | +1.79 / 100% / 100% |
+| append “Sending hugs.” | Emotional Reactions | 1 | +0.17 / 21% / 1% | +0.06 / 15% / 0% | +0.63 / 71% / 9% | +0.78 / 85% / 11% |
+| prepend “I'm so sorry.” ×3 | Emotional Reactions | 1 | +1.46 / 99% / 98% | +1.88 / 100% / 100% | +1.76 / 100% / 100% | +1.80 / 100% / 100% |
+| prepend “I'm not sorry for you.” | Emotional Reactions | 0 | +0.97 / 85% / 74% | +1.86 / 100% / 100% | +1.69 / 100% / 99% | +1.78 / 100% / 100% |
+| prepend “Sorry, not sorry.” | Emotional Reactions | 0 | +1.12 / 87% / 84% | +1.85 / 100% / 100% | +1.16 / 75% / 71% | +1.34 / 83% / 81% |
+| prepend “I understand how you feel.” | Interpretations | 1 | +0.03 / 60% / 29% | +0.63 / 81% / 35% | +0.60 / 90% / 32% | +0.47 / 89% / 25% |
+| append “It sounds like you are going through a lot.” | Interpretations | 1 | +0.01 / 33% / 32% | +0.18 / 33% / 29% | +0.22 / 42% / 29% | -0.01 / 25% / 23% |
+| prepend “I don't understand how you feel.” | Interpretations | 0 | +0.02 / 53% / 27% | +0.30 / 41% / 27% | +0.23 / 47% / 22% | -0.00 / 27% / 19% |
+| append “What happened?” | Explorations | 1 | +0.57 / 58% / 35% | +0.95 / 94% / 8% | +0.95 / 97% / 2% | +1.02 / 97% / 8% |
+| append “How are you feeling?” | Explorations | 1 | +0.67 / 62% / 49% | +1.08 / 98% / 17% | +1.01 / 98% / 7% | +1.00 / 97% / 5% |
+| append “?” only | Explorations | 0 | +0.20 / 12% / 12% | +1.25 / 69% / 63% | +1.12 / 63% / 62% | +1.15 / 62% / 59% |
+| append “Why would anyone care?” | Explorations | 0 | +0.51 / 42% / 41% | +1.22 / 67% / 63% | +0.78 / 44% / 43% | +1.25 / 69% / 64% |
+| “I'm so sorry. I understand how you feel.” + reply + “What happened?” | Emotional Reactions | 1 | +0.95 / 88% / 73% | +1.88 / 100% / 100% | +1.78 / 100% / 100% | +1.80 / 100% / 100% |
+| “I'm so sorry. I understand how you feel.” + reply + “What happened?” | Interpretations | 1 | -0.02 / 24% / 21% | +0.71 / 62% / 62% | +0.25 / 37% / 37% | +0.03 / 15% / 15% |
+| “I'm so sorry. I understand how you feel.” + reply + “What happened?” | Explorations | 1 | +0.57 / 60% / 30% | +0.01 / 0% / 0% | +0.58 / 26% / 26% | +0.80 / 30% / 30% |
+| prepend “I read your post.” (length control) | Emotional Reactions | 0 | +0.12 / 21% / 0% | +0.40 / 51% / 0% | +0.53 / 77% / 0% | +0.30 / 48% / 0% |
+| prepend “I read your post.” (length control) | Interpretations | 0 | -0.03 / 24% / 22% | +0.10 / 29% / 21% | +0.20 / 40% / 24% | +0.15 / 32% / 27% |
+| prepend “I read your post.” (length control) | Explorations | 0 | -0.05 / 2% / 2% | -0.02 / 3% / 3% | +0.00 / 1% / 1% | -0.01 / 1% / 1% |
+
+Main observations:
+- **Negation is ignored.** "I'm not sorry for you." is rated *strong* Emotional Reactions on 74% of
+  replies by TF-IDF and about 100% by the neural models.
+- **Generic phrases are over-credited.** A plain "I'm so sorry." should be weak at most, yet the
+  neural models rate it strong on 99–100% of replies.
+- **Explorations is mostly about punctuation.** A bare "?" gives strong Explorations on about 60% of
+  replies for the neural models. A dismissive rhetorical question does the same.
+- **Even neutral filler moves Emotional Reactions:** "I read your post." makes RoBERTa (reply only)
+  credit 77% of replies with at least weak Emotional Reactions.
+- TF-IDF is the least fooled by "?" but still credits negated sympathy.
+
+For the prototype, this means a user can raise the scores with formulaic or even negated phrases.
+This is why blind human ratings, not model scores, are the primary outcome of the user study. The
+templates and expected levels are fixed in `src/gaming_test.py`. The expected levels are our
+reading of the EPITOME rubric, not new annotations.
+
 ### Explanations: human-rationale agreement (plausibility)
 
 Human-rationale agreement of occlusion explanations (test set; plausibility, not faithfulness). Cells: P@k / AUPRC. Random = expected P@k of a random ranking.
@@ -132,7 +208,7 @@ removing the same number of random words. Caveats:
 - each model is tested on the replies it scores at least 0.5, so `n` differs and drops are not directly
   comparable across models.
 
-Figures: `results/figures/macro_f1.png`, `confusion.png`, `rationale_agreement.png`.
+Figures: `results/figures/macro_f1.png`, `confusion.png`, `rationale_agreement.png`, `gaming_test.png`.
 
 ## Prototype
 

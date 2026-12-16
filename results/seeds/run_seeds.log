@@ -1,1 +1,12 @@
 bilstm seed 2 exit 0
+bilstm seed 3 exit 0
+bilstm seed 4 exit 0
+roberta_reply seed 1 exit 0
+roberta seed 1 exit 0
+roberta_reply seed 2 exit 0
+roberta seed 2 exit 0
+roberta_reply seed 3 exit 0
+roberta seed 3 exit 0
+roberta_reply seed 4 exit 0
+roberta seed 4 exit 0
+ALL DONE
