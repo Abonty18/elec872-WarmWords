@@ -1,0 +1,17 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Trained model weights (~500 MB) - retrain with the scripts in src/
+models/
+
+# User-study participant data - never commit
+data/study_logs/
+results/study/
+
+# Local tooling and personal notes
+.claude/
+.agents/
+ELEC872_exam_cheatsheet.md

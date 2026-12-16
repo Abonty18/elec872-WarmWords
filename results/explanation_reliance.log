@@ -1,0 +1,83 @@
+tfidf_lr      emotional_reactions  f=0.1  n=208 drop_top=0.341 drop_random=0.034 p=7e-36
+tfidf_lr      emotional_reactions  f=0.2  n=208 drop_top=0.468 drop_random=0.053 p=7e-36
+tfidf_lr      emotional_reactions  f=0.5  n=208 drop_top=0.626 drop_random=0.174 p=7e-36
+tfidf_lr      interpretations      f=0.1  n=451 drop_top=0.117 drop_random=0.010 p=1.3e-75
+tfidf_lr      interpretations      f=0.2  n=451 drop_top=0.186 drop_random=0.023 p=1.3e-75
+tfidf_lr      interpretations      f=0.5  n=451 drop_top=0.334 drop_random=0.062 p=1.3e-75
+tfidf_lr      explorations         f=0.1  n=144 drop_top=0.414 drop_random=0.036 p=2.2e-25
+tfidf_lr      explorations         f=0.2  n=144 drop_top=0.557 drop_random=0.049 p=2.2e-25
+tfidf_lr      explorations         f=0.5  n=144 drop_top=0.750 drop_random=0.134 p=2.2e-25
+bilstm_attn   emotional_reactions  f=0.1  n=119 drop_top=0.616 drop_random=0.060 p=3.2e-21
+bilstm_attn   emotional_reactions  f=0.2  n=119 drop_top=0.780 drop_random=0.173 p=2.9e-21
+bilstm_attn   emotional_reactions  f=0.5  n=119 drop_top=0.907 drop_random=0.449 p=1.7e-19
+bilstm_attn   interpretations      f=0.1  n=226 drop_top=0.821 drop_random=0.070 p=7.9e-39
+bilstm_attn   interpretations      f=0.2  n=226 drop_top=1.158 drop_random=0.187 p=8.5e-39
+bilstm_attn   interpretations      f=0.5  n=226 drop_top=1.494 drop_random=0.506 p=8.1e-39
+bilstm_attn   explorations         f=0.1  n= 76 drop_top=1.364 drop_random=0.154 p=4.6e-14
+bilstm_attn   explorations         f=0.2  n= 76 drop_top=1.427 drop_random=0.285 p=6e-14
+bilstm_attn   explorations         f=0.5  n= 76 drop_top=1.532 drop_random=0.826 p=2.2e-13
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 12853.75it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+roberta_reply emotional_reactions  f=0.1  n=177 drop_top=0.574 drop_random=0.077 p=1.1e-30
+roberta_reply emotional_reactions  f=0.2  n=177 drop_top=0.654 drop_random=0.156 p=1.3e-30
+roberta_reply emotional_reactions  f=0.5  n=177 drop_top=0.795 drop_random=0.428 p=1.5e-24
+roberta_reply interpretations      f=0.1  n=264 drop_top=0.636 drop_random=0.069 p=4.8e-45
+roberta_reply interpretations      f=0.2  n=264 drop_top=0.807 drop_random=0.144 p=6.9e-45
+roberta_reply interpretations      f=0.5  n=264 drop_top=1.058 drop_random=0.474 p=2.4e-42
+roberta_reply explorations         f=0.1  n= 90 drop_top=0.838 drop_random=0.066 p=3.1e-16
+roberta_reply explorations         f=0.2  n= 90 drop_top=1.029 drop_random=0.141 p=5.2e-16
+roberta_reply explorations         f=0.5  n= 90 drop_top=1.286 drop_random=0.627 p=1e-14
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9139.03it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+roberta       emotional_reactions  f=0.1  n=169 drop_top=0.574 drop_random=0.056 p=1.7e-29
+roberta       emotional_reactions  f=0.2  n=169 drop_top=0.652 drop_random=0.116 p=3.3e-29
+roberta       emotional_reactions  f=0.5  n=169 drop_top=0.755 drop_random=0.364 p=8.5e-26
+roberta       interpretations      f=0.1  n=256 drop_top=0.658 drop_random=0.086 p=1.6e-43
+roberta       interpretations      f=0.2  n=256 drop_top=0.796 drop_random=0.147 p=6.7e-43
+roberta       interpretations      f=0.5  n=256 drop_top=1.016 drop_random=0.489 p=2e-35
+roberta       explorations         f=0.1  n= 87 drop_top=0.760 drop_random=0.105 p=5.5e-16
+roberta       explorations         f=0.2  n= 87 drop_top=0.862 drop_random=0.181 p=5.2e-15
+roberta       explorations         f=0.5  n= 87 drop_top=1.202 drop_random=0.612 p=2.5e-12
+
+Model reliance on highlighted words (test set). Mean drop in expected level (0-2) when the top-k highlighted words vs k random words are removed; k = fraction of reply words. Paired Wilcoxon p over replies.
+
+| Model | Mechanism | n | top / random @10% (p) | top / random @20% (p) | top / random @50% (p) |
+|---|---|---|---|---|---|
+| TF-IDF + Logistic Regression | Emotional Reactions | 208 | 0.34 / 0.03 (7e-36) | 0.47 / 0.05 (7e-36) | 0.63 / 0.17 (7e-36) |
+| TF-IDF + Logistic Regression | Interpretations | 451 | 0.12 / 0.01 (1e-75) | 0.19 / 0.02 (1e-75) | 0.33 / 0.06 (1e-75) |
+| TF-IDF + Logistic Regression | Explorations | 144 | 0.41 / 0.04 (2e-25) | 0.56 / 0.05 (2e-25) | 0.75 / 0.13 (2e-25) |
+| BiLSTM + Attention | Emotional Reactions | 119 | 0.62 / 0.06 (3e-21) | 0.78 / 0.17 (3e-21) | 0.91 / 0.45 (2e-19) |
+| BiLSTM + Attention | Interpretations | 226 | 0.82 / 0.07 (8e-39) | 1.16 / 0.19 (9e-39) | 1.49 / 0.51 (8e-39) |
+| BiLSTM + Attention | Explorations | 76 | 1.36 / 0.15 (5e-14) | 1.43 / 0.28 (6e-14) | 1.53 / 0.83 (2e-13) |
+| RoBERTa (reply only) | Emotional Reactions | 177 | 0.57 / 0.08 (1e-30) | 0.65 / 0.16 (1e-30) | 0.80 / 0.43 (1e-24) |
+| RoBERTa (reply only) | Interpretations | 264 | 0.64 / 0.07 (5e-45) | 0.81 / 0.14 (7e-45) | 1.06 / 0.47 (2e-42) |
+| RoBERTa (reply only) | Explorations | 90 | 0.84 / 0.07 (3e-16) | 1.03 / 0.14 (5e-16) | 1.29 / 0.63 (1e-14) |
+| RoBERTa (seeker post + reply) | Emotional Reactions | 169 | 0.57 / 0.06 (2e-29) | 0.65 / 0.12 (3e-29) | 0.76 / 0.36 (9e-26) |
+| RoBERTa (seeker post + reply) | Interpretations | 256 | 0.66 / 0.09 (2e-43) | 0.80 / 0.15 (7e-43) | 1.02 / 0.49 (2e-35) |
+| RoBERTa (seeker post + reply) | Explorations | 87 | 0.76 / 0.10 (5e-16) | 0.86 / 0.18 (5e-15) | 1.20 / 0.61 (2e-12) |

@@ -1,0 +1,28 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: mps
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 17464.82it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1 loss=2.765 val meanMacroF1=0.542
+epoch 2 loss=1.704 val meanMacroF1=0.691
+epoch 3 loss=1.228 val meanMacroF1=0.693
+epoch 4 loss=0.943 val meanMacroF1=0.717
+epoch 5 loss=0.758 val meanMacroF1=0.719
+
+== roberta [val] ==
+Emotional Reactions    acc=0.809  macroF1=0.791  F1/class=[0.859, 0.707, 0.808]
+Interpretations        acc=0.859  macroF1=0.652  F1/class=[0.887, 0.211, 0.857]
+Explorations           acc=0.923  macroF1=0.713  F1/class=[0.973, 0.412, 0.754]
+MEAN                   macroF1=0.719
