@@ -1,5 +1,6 @@
 """Shared Streamlit helpers for the explore and study pages."""
 import html
+import re
 
 import numpy as np
 import streamlit as st
@@ -75,6 +76,56 @@ def render_levels(scores, show_tips_for=None):
                             text=" · ".join(f"{LEVELS[i]} {p[m][i]:.0%}" for i in range(3)))
             if show_tips_for is not None and int(np.argmax(scores[show_tips_for][m])) < 2:
                 st.info(TIPS[m])
+
+
+UNDERLINE = {"warning": "#c2410c", "info": "#2563eb"}  # underline colour only; numbers carry the meaning
+ALERT_ICON = {"warning": ":material/warning:", "info": ":material/lightbulb:"}
+
+
+def md_escape(text):
+    """Escape user text so Markdown in alert bodies shows it literally."""
+    return re.sub(r"([\\`*_\[\]<>#$~|])", r"\\\1", str(text))
+
+
+def underlined(reply, alerts):
+    """The reply as HTML with each alert's span underlined and tagged with its alert number(s)."""
+    marks = {}  # span -> [(number, severity)]
+    for n, al in enumerate(alerts, 1):
+        if al.span:
+            marks.setdefault(al.span, []).append((n, al.severity))
+    pos, parts = 0, []
+    for (a, b), tags in sorted(marks.items()):
+        if a < pos:  # overlapping span: its card still lists it, but no second underline
+            continue
+        sev = "warning" if any(s == "warning" for _, s in tags) else "info"
+        nums = ",".join(str(n) for n, _ in tags)
+        parts.append(html.escape(reply[pos:a]))
+        parts.append(f'<span style="text-decoration:underline wavy {UNDERLINE[sev]};text-underline-offset:4px;'
+                     f'text-decoration-thickness:2px">{html.escape(reply[a:b])}</span>'
+                     f'<sup style="font-weight:600">[{nums}]</sup>')
+        pos = b
+    parts.append(html.escape(reply[pos:]))
+    return '<div style="line-height:2;white-space:pre-wrap">' + "".join(parts) + "</div>"
+
+
+def render_alerts(reply, alerts):
+    """Grammar-checker style: the reply with underlines on the left, one card per alert on the right."""
+    n_warn = sum(al.severity == "warning" for al in alerts)
+    if not alerts:
+        st.success("No issues found. Remember the score is a model's guess, not a human judgment.",
+                   icon=":material/check_circle:")
+        return
+    st.caption(f"{len(alerts)} suggestion{'s' if len(alerts) != 1 else ''}"
+               f" ({n_warn} warning{'s' if n_warn != 1 else ''}). Numbers in the reply match the cards. "
+               "Rules are heuristics from the gaming test and the EPITOME rubric, not human judgments.")
+    left, right = st.columns([3, 2])
+    with left, st.container(border=True):
+        st.markdown(underlined(reply, alerts), unsafe_allow_html=True)
+    with right:
+        for n, al in enumerate(alerts, 1):
+            body = f"{md_escape(al.message)}\n\n**Try:** {md_escape(al.suggestion)}"
+            box = st.warning if al.severity == "warning" else st.info
+            box(body, title=f"{n}. {al.title}", icon=ALERT_ICON[al.severity])
 
 
 def render_explanations(explain):

@@ -5,7 +5,8 @@ import streamlit as st
 
 from common import MECHS, MECH_NAMES, MECH_HELP, PROC
 from models import DISPLAY, expected_level
-from ui import load_models, render_levels, render_explanations
+from alerts import check as check_alerts
+from ui import load_models, render_alerts, render_levels, render_explanations
 
 
 @st.cache_data
@@ -64,7 +65,8 @@ if go and reply.strip():
         probs = models[k].predict([seeker], [reply])
         scores[k] = {m: probs[m][0] for m in MECHS}
     st.session_state.last = {"seeker": seeker, "reply": reply, "scores": scores,
-                             "explain": models[explainer].explain(seeker, reply), "explainer": explainer}
+                             "explain": models[explainer].explain(seeker, reply), "explainer": explainer,
+                             "alerts": check_alerts(seeker, reply, models[explainer], scores.get(explainer))}
     st.session_state.history.append({
         "version": len(st.session_state.history) + 1, "reply": reply,
         **{f"{DISPLAY[k]} | {MECH_NAMES[m]}": float(expected_level(p[m][None])[0])
@@ -73,8 +75,13 @@ if go and reply.strip():
 
 last = st.session_state.get("last")
 if last:
+    st.subheader(f"Suggestions ({DISPLAY[last['explainer']]})")
+    if last["reply"] != reply:
+        st.caption("These suggestions are for an earlier version. Click **Assess reply** to update them.")
+    if "alerts" in last:
+        render_alerts(last["reply"], last["alerts"])
     st.subheader("Assessment")
-    render_levels(last["scores"], show_tips_for=last["explainer"] if last["explainer"] in last["scores"] else None)
+    render_levels(last["scores"])
     st.subheader(f"Which words mattered? ({DISPLAY[last['explainer']]})")
     render_explanations(last["explain"])
 

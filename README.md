@@ -217,7 +217,27 @@ Figures: `results/figures/macro_f1.png`, `confusion.png`, `rationale_agreement.p
   each model.
 - Word highlights show which words raised or lowered each score. They are computed by
   leave-one-word-out occlusion, which works the same way for all three models.
-- A tip appears for each mechanism the reply does not show strongly.
+- Writing alerts, in the style of a grammar checker (`src/alerts.py`): flagged words are underlined
+  in the reply and numbered, and each number has a card saying what may weaken the reply and what to
+  try instead. Rules cover negated or sarcastic empathy, dismissive wording, generic stock phrases,
+  repeated apologies, advice without acknowledgement, very short replies and missing mechanisms.
+  An inflation check removes each flagged phrase (or a bare question mark), rescores the reply with
+  the selected model, and warns when most of a mechanism's score came from that phrase. The phrase
+  rules are heuristics based on the gaming stress test and the EPITOME rubric; they are not
+  validated against human judgments. Alerts appear on the Explore page only, so the study
+  conditions are unchanged.
+
+  `src/alerts_eval.py` (results in `results/alerts_eval.md`, RoBERTa post+reply for the model-based
+  checks) measures two things on the test set:
+  - Catch rate on the gaming templates (104 replies rated 0 on all mechanisms): every phrase template
+    is caught in 100% of replies except "What happened?" and "How are you feeling?" (0%: no rule
+    targets generic questions) and the bare "?" (31%, caught only by the inflation check). The
+    neutral control "I read your post." is never flagged. These rates are partly circular: the
+    phrase rules were written from the same templates, so the "?" result and the control are the
+    more informative numbers.
+  - False alarms on the 255 test replies rated strong on at least one mechanism: 12% get at least one
+    warning (dismissive wording 7%, mostly "at least": 13 of 21 dismissive matches; inflation 4%; advice without
+    acknowledgement 1%). Unmodified non-empathic replies get a warning 8% of the time.
 - A revision history table and chart track how the scores change across edits.
 
 ## User study mode

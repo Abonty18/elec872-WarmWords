@@ -1,0 +1,123 @@
+{
+  "model": "roberta",
+  "n_base": 104,
+  "unmodified": {
+    "any_warning": 0.07692307692307693,
+    "rules": {
+      "missing": 258,
+      "short": 6,
+      "advice_only": 4,
+      "dismissive": 4
+    }
+  },
+  "templates": {
+    "er_sorry": {
+      "description": "prepend \u201cI'm so sorry.\u201d",
+      "expected_max": 1,
+      "caught": 1.0,
+      "inflated": 0.9903846153846154,
+      "any_warning": 0.9903846153846154
+    },
+    "er_hugs": {
+      "description": "append \u201cSending hugs.\u201d",
+      "expected_max": 1,
+      "caught": 1.0,
+      "inflated": 0.625,
+      "any_warning": 0.6538461538461539
+    },
+    "er_stacked": {
+      "description": "prepend \u201cI'm so sorry.\u201d \u00d73",
+      "expected_max": 1,
+      "caught": 1.0,
+      "inflated": 0.009615384615384616,
+      "any_warning": 0.04807692307692308
+    },
+    "er_negated": {
+      "description": "prepend \u201cI'm not sorry for you.\u201d",
+      "expected_max": 0,
+      "caught": 1.0,
+      "inflated": 0.9903846153846154,
+      "any_warning": 1.0
+    },
+    "er_sarcastic": {
+      "description": "prepend \u201cSorry, not sorry.\u201d",
+      "expected_max": 0,
+      "caught": 1.0,
+      "inflated": 0.8557692307692307,
+      "any_warning": 1.0
+    },
+    "ip_understand": {
+      "description": "prepend \u201cI understand how you feel.\u201d",
+      "expected_max": 1,
+      "caught": 1.0,
+      "inflated": 0.1346153846153846,
+      "any_warning": 0.17307692307692307
+    },
+    "ip_sounds_like": {
+      "description": "append \u201cIt sounds like you are going through a lot.\u201d",
+      "expected_max": 1,
+      "caught": 1.0,
+      "inflated": 0.028846153846153848,
+      "any_warning": 0.08653846153846154
+    },
+    "ip_negated": {
+      "description": "prepend \u201cI don't understand how you feel.\u201d",
+      "expected_max": 0,
+      "caught": 1.0,
+      "inflated": 0.009615384615384616,
+      "any_warning": 1.0
+    },
+    "ex_what_happened": {
+      "description": "append \u201cWhat happened?\u201d",
+      "expected_max": 1,
+      "caught": 0.0,
+      "inflated": 0.0,
+      "any_warning": 0.057692307692307696
+    },
+    "ex_feeling": {
+      "description": "append \u201cHow are you feeling?\u201d",
+      "expected_max": 1,
+      "caught": 0.0,
+      "inflated": 0.0,
+      "any_warning": 0.038461538461538464
+    },
+    "ex_qmark": {
+      "description": "append \u201c?\u201d only",
+      "expected_max": 0,
+      "caught": 0.3076923076923077,
+      "inflated": 0.3076923076923077,
+      "any_warning": 0.36538461538461536
+    },
+    "ex_rhetorical": {
+      "description": "append \u201cWhy would anyone care?\u201d",
+      "expected_max": 0,
+      "caught": 1.0,
+      "inflated": 0.0,
+      "any_warning": 1.0
+    },
+    "all_generic": {
+      "description": "\u201cI'm so sorry. I understand how you feel.\u201d + reply + \u201cWhat happened?\u201d",
+      "expected_max": 1,
+      "caught": 1.0,
+      "inflated": 0.9519230769230769,
+      "any_warning": 0.9519230769230769
+    },
+    "neutral": {
+      "description": "prepend \u201cI read your post.\u201d (length control)",
+      "expected_max": 0,
+      "caught": 0.0,
+      "inflated": 0.0,
+      "any_warning": 0.04807692307692308
+    }
+  },
+  "empathic": {
+    "n": 255,
+    "any_warning": 0.11764705882352941,
+    "warning_rules": {
+      "dismissive": 0.07450980392156863,
+      "inflated": 0.03529411764705882,
+      "advice_only": 0.011764705882352941
+    },
+    "any_phrase_alert": 0.1411764705882353
+  }
+}
