@@ -123,6 +123,25 @@ What this supports:
 - All seeds use the same data split, so SD reflects initialisation and data order only. TF-IDF + LR
   is deterministic.
 
+### Additional baselines and preprocessing checks
+
+Three reply-only baselines on the same split, with settings chosen on validation data (test macro-F1):
+
+| Model | ER | IP | EX | Mean |
+|---|---|---|---|---|
+| Multinomial Naive Bayes | 0.535 | 0.509 | 0.565 | 0.536 |
+| NB-SVM | 0.628 | 0.510 | 0.537 | 0.558 |
+| fastText | 0.580 | 0.533 | 0.611 | 0.575 |
+
+Changing one TF-IDF preprocessing choice at a time (mean validation macro-F1): default 0.679,
+case preserved 0.676, punctuation removed 0.638, Unicode and whitespace normalized 0.679.
+
+```bash
+pip install fasttext-wheel==0.9.2   # only needed for literature_baselines.py
+python src/literature_baselines.py . --output results/literature_baselines.json
+python src/preprocessing_checks.py . --output results/preprocessing_checks.json
+```
+
 ### Can the feedback be gamed? (template stress test)
 
 ![gaming test](results/figures/gaming_test.png)
@@ -292,6 +311,8 @@ src/models.py         model classes + common predictor interface (predict / expl
 src/train_*.py        one script per method
 src/evaluate.py       test-set comparison
 src/rationale_agreement.py   highlight vs human-rationale agreement (plausibility)
+src/literature_baselines.py    Naive Bayes, NB-SVM and fastText baselines
+src/preprocessing_checks.py    TF-IDF preprocessing comparison
 src/seed_summary.py   seed variance + paired bootstrap CIs
 src/gaming_test.py    formulaic-phrase stress test (can the feedback be gamed?)
 src/explanation_reliance.py  top-k vs random word removal (model reliance)
@@ -327,4 +348,5 @@ Check the literature for closer prior work before you claim novelty in the repor
 - Data: Sharma, Miner, Atkins, Althoff. *A Computational Approach to Understanding Empathy Expressed in
   Text-Based Mental Health Support.* EMNLP 2020.
 - Pretrained model: RoBERTa-base (Liu et al., 2019) via Hugging Face `transformers`.
-- Code was written with AI assistance (Claude). Disclose this according to the course's rules.
+- Code was written with AI assistance (Claude). ChatGPT assisted with
+  `src/literature_baselines.py` and `src/preprocessing_checks.py`. Disclose this according to the course's rules.

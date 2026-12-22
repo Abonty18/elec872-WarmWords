@@ -1,0 +1,42 @@
+{
+  "default": {
+    "by_mechanism": {
+      "emotional_reactions": 0.7471991800152556,
+      "interpretations": 0.6459550559715668,
+      "explorations": 0.6449632245677847
+    },
+    "mean": 0.6793724868515357,
+    "train_texts_changed": 0,
+    "validation_texts_changed": 0
+  },
+  "preserve_case": {
+    "by_mechanism": {
+      "emotional_reactions": 0.7430414729516196,
+      "interpretations": 0.6349989847230683,
+      "explorations": 0.6508139246940451
+    },
+    "mean": 0.676284794122911,
+    "train_texts_changed": 0,
+    "validation_texts_changed": 0
+  },
+  "remove_punctuation": {
+    "by_mechanism": {
+      "emotional_reactions": 0.7313230068526763,
+      "interpretations": 0.625157029283418,
+      "explorations": 0.5564461129678521
+    },
+    "mean": 0.6376420497013154,
+    "train_texts_changed": 2005,
+    "validation_texts_changed": 424
+  },
+  "normalize_unicode_space": {
+    "by_mechanism": {
+      "emotional_reactions": 0.7471991800152556,
+      "interpretations": 0.6459550559715668,
+      "explorations": 0.6449632245677847
+    },
+    "mean": 0.6793724868515357,
+    "train_texts_changed": 13,
+    "validation_texts_changed": 1
+  }
+}

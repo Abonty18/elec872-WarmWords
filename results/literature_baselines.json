@@ -1,0 +1,95 @@
+{
+  "mnb": {
+    "emotional_reactions": {
+      "settings": {
+        "alpha": 0.5
+      },
+      "validation_macro_f1": 0.6128741654688359,
+      "test_macro_f1": 0.5348391789809578,
+      "test_accuracy": 0.7252747252747253
+    },
+    "interpretations": {
+      "settings": {
+        "alpha": 1.0
+      },
+      "validation_macro_f1": 0.5066955878396556,
+      "test_macro_f1": 0.5087904360056258,
+      "test_accuracy": 0.7472527472527473
+    },
+    "explorations": {
+      "settings": {
+        "alpha": 0.1
+      },
+      "validation_macro_f1": 0.5248428119484295,
+      "test_macro_f1": 0.5647653005111363,
+      "test_accuracy": 0.8769230769230769
+    },
+    "mean_test_macro_f1": 0.53613163849924
+  },
+  "nbsvm": {
+    "emotional_reactions": {
+      "settings": {
+        "C": 3.0,
+        "alpha": 1,
+        "beta": 1.0
+      },
+      "validation_macro_f1": 0.7429161525431974,
+      "test_macro_f1": 0.6278356532003795,
+      "test_accuracy": 0.7472527472527473
+    },
+    "interpretations": {
+      "settings": {
+        "C": 0.1,
+        "alpha": 1,
+        "beta": 0.75
+      },
+      "validation_macro_f1": 0.5391452638106559,
+      "test_macro_f1": 0.5096778360187605,
+      "test_accuracy": 0.7538461538461538
+    },
+    "explorations": {
+      "settings": {
+        "C": 0.1,
+        "alpha": 1,
+        "beta": 1.0
+      },
+      "validation_macro_f1": 0.5363846302920603,
+      "test_macro_f1": 0.5365679170465684,
+      "test_accuracy": 0.8923076923076924
+    },
+    "mean_test_macro_f1": 0.5580271354219027
+  },
+  "fasttext": {
+    "emotional_reactions": {
+      "settings": {
+        "lr": 1.0,
+        "wordNgrams": 2,
+        "epoch": 10
+      },
+      "validation_macro_f1": 0.6981015287470921,
+      "test_macro_f1": 0.5796047048918412,
+      "test_accuracy": 0.7516483516483516
+    },
+    "interpretations": {
+      "settings": {
+        "lr": 0.5,
+        "wordNgrams": 2,
+        "epoch": 25
+      },
+      "validation_macro_f1": 0.5346350393315161,
+      "test_macro_f1": 0.5333802508044817,
+      "test_accuracy": 0.7846153846153846
+    },
+    "explorations": {
+      "settings": {
+        "lr": 1.0,
+        "wordNgrams": 2,
+        "epoch": 25
+      },
+      "validation_macro_f1": 0.539972406873197,
+      "test_macro_f1": 0.6106129521334199,
+      "test_accuracy": 0.9010989010989011
+    },
+    "mean_test_macro_f1": 0.5745326359432475
+  }
+}
