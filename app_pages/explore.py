@@ -92,12 +92,25 @@ if hist:
     df = pd.DataFrame(hist).set_index("version")
     score_cols = [c for c in df.columns if c != "reply"]
     if len(df) > 1:
-        model_pick = st.selectbox("Plot scores for", chosen or list(models), format_func=lambda k: DISPLAY[k])
-        plot = df[[f"{DISPLAY[model_pick]} | {MECH_NAMES[m]}" for m in MECHS if
-                   f"{DISPLAY[model_pick]} | {MECH_NAMES[m]}" in df.columns]]
-        plot.columns = [c.split(" | ")[1] for c in plot.columns]
-        st.line_chart(plot, y_label="score (0–2)",
-                      alt="How each empathy score changed across your revisions")
+        options = chosen or list(models)
+        model_pick = st.selectbox("Plot scores for", options, format_func=lambda k: DISPLAY[k],
+                                  index=options.index(explainer) if explainer in options else 0)
+        cols = {f"{DISPLAY[model_pick]} | {MECH_NAMES[m]}": MECH_NAMES[m] for m in MECHS}
+        plot = df[[c for c in cols if c in df.columns]].rename(columns=cols).dropna(how="all").reset_index()
+        plot["version"] = plot["version"].astype(str)  # category axis: whole versions only
+        # Fixed 0-2 axis and no zoom, so charts are comparable; marker shapes back up the colours.
+        st.echarts_chart({
+            "legend": {"top": 0},
+            "tooltip": {"trigger": "axis", "valueFormatter": "%.2f"},
+            "grid": {"top": 50, "bottom": 50, "left": 60, "right": 30},
+            "dataset": {"source": plot},
+            "xAxis": {"type": "category", "name": "Reply version", "nameLocation": "middle", "nameGap": 30},
+            "yAxis": {"type": "value", "name": "Score (0–2)", "nameLocation": "middle", "nameGap": 40,
+                      "min": 0, "max": 2, "interval": 0.5},
+            "series": [{"type": "line", "name": name, "symbol": sym, "symbolSize": 10,
+                        "encode": {"x": "version", "y": name}}
+                       for name, sym in zip(plot.columns[1:], ["circle", "rect", "triangle"])],
+        }, height=350, key="revision_chart", alt="How each empathy score changed across your revisions")
     st.dataframe(df[["reply"] + score_cols].style.format({c: "{:.2f}" for c in score_cols}),
                  width="stretch", alt="Each revision of your reply with its scores")
     if st.button("Clear history"):
